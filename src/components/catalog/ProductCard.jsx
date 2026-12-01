@@ -47,14 +47,33 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
             خصم {product.discount}%
           </span>
         )}
+
+        {/* إضافة سريعة على الديسكتوب عند المرور بالماوس */}
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          aria-label={`أضيفي ${product.name} إلى السلة`}
+          className="pointer-events-none absolute inset-x-2 bottom-2 hidden translate-y-2 rounded-full bg-[#4A2C3A]/95 py-2.5 text-xs font-semibold text-white opacity-0 shadow-lg transition duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 md:block"
+        >
+          أضيفي إلى السلة
+        </button>
       </div>
 
       {/* التفاصيل */}
       <div className="mt-3 flex flex-1 flex-col">
-        <p className="text-xs text-gray-500">{product.brand}</p>
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8C6F7B]">{product.brand}</p>
         <Link to={`/product/${product.id}`} className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-5 text-gray-800 hover:text-velora-pink">
           {product.name}
         </Link>
+
+        {product.shades && product.shades.length > 0 && (
+          <div className="mt-1.5 flex items-center gap-1.5">
+            {product.shades.slice(0, 4).map((sh) => (
+              <span key={sh.name} title={sh.name} className="h-3.5 w-3.5 rounded-full border border-black/10" style={{ backgroundColor: sh.hex }} />
+            ))}
+            {product.shades.length > 4 && <span className="text-[11px] text-[#8C6F7B]">+{product.shades.length - 4}</span>}
+          </div>
+        )}
 
         {/* 🔴 أزرار المقاسات */}
         {product.sizes && product.sizes.length > 0 && (
@@ -76,16 +95,16 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
         )}
 
         {/* السعر والزرار */}
-        <div className="mt-auto flex items-center justify-between pt-3">
-          <div className="flex flex-col">
-            <span className="text-sm font-bold text-velora-pink">{formatPrice(product.price)}</span>
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="whitespace-nowrap text-[15px] font-bold text-velora-pink">{formatPrice(product.price)}</span>
             {product.oldPrice && (
-              <span className="text-xs text-gray-400 line-through">{formatPrice(product.oldPrice)}</span>
+              <span className="whitespace-nowrap text-[13px] text-[#9B8790] line-through">{formatPrice(product.oldPrice)}</span>
             )}
           </div>
           <button
             onClick={handleAddToCart}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#4A2C3A] text-white transition hover:bg-velora-pink md:h-9 md:w-9"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#4A2C3A] text-white transition hover:bg-velora-pink md:hidden"
             aria-label="أضف للسلة"
           >
             <ShoppingBag className="h-5 w-5 md:h-4 md:w-4" />

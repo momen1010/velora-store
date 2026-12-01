@@ -121,8 +121,8 @@ export default function ProductPage() {
 
             <div className="mt-4 flex flex-wrap items-baseline gap-3">
               <span className="text-3xl font-bold text-[#C2557A]">{formatPrice(product.price)}</span>
-              {product.oldPrice && <span className="text-lg text-gray-400 line-through">{formatPrice(product.oldPrice)}</span>}
-              {product.discount ? <span className="rounded-full bg-[#FCE7EC] px-2.5 py-0.5 text-xs font-bold text-[#C2557A]">وفّري {formatPrice(product.oldPrice - product.price)}</span> : null}
+              {product.oldPrice && <span className="text-lg text-[#9B8790] line-through">{formatPrice(product.oldPrice)}</span>}
+              {product.discount ? <span className="rounded-full bg-[#FBE4EA] px-2.5 py-0.5 text-xs font-bold text-[#A03F60]">وفّري {formatPrice(product.oldPrice - product.price)}</span> : null}
             </div>
 
             {soldOut ? (

@@ -25,7 +25,7 @@ export default function ProductGrid({
   onOpenProduct,
   onResetFilters,
 }) {
-  const gridClass = "grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-3 md:gap-x-5 xl:grid-cols-4";
+  const gridClass = "grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-4 xl:grid-cols-4";
 
   if (isLoading) {
     return (

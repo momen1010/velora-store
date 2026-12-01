@@ -17,6 +17,7 @@ export default function useCatalogFilters(products = []) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [skinTypes, setSkinTypes] = useState([]);
+  const [brands, setBrands] = useState([]);
   const [priceMin, setPriceMin] = useState(null);
   const [priceMax, setPriceMax] = useState(null);
   const [sort, setSort] = useState("featured");
@@ -85,6 +86,17 @@ export default function useCatalogFilters(products = []) {
     [products]
   );
 
+  const brandOptions = useMemo(() => {
+    const seen = new Map();
+    products.forEach((p) => {
+      const label = (p.brand || "").trim();
+      if (!label) return;
+      const key = norm(label);
+      if (!seen.has(key)) seen.set(key, label);
+    });
+    return [...seen.values()].sort((a, b) => a.localeCompare(b, "ar"));
+  }, [products]);
+
   const min = Math.max(priceMin ?? bounds.min, bounds.min);
   const max = Math.min(priceMax ?? bounds.max, bounds.max);
   const priceActive = min > bounds.min || max < bounds.max;
@@ -98,6 +110,11 @@ export default function useCatalogFilters(products = []) {
       const next = Math.max(Number(v), min);
       setPriceMax(next >= bounds.max ? null : next);
     }, [min, bounds.max]);
+
+  const toggleBrand = useCallback(
+    (b) => setBrands((prev) => prev.includes(b) ? prev.filter((x) => x !== b) : [...prev, b]),
+    []
+  );
 
   const toggleSkinType = useCallback(
     (t) => setSkinTypes((prev) => prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]),
@@ -113,6 +130,7 @@ export default function useCatalogFilters(products = []) {
     setQuery("");
     setCategory("all");
     setSkinTypes([]);
+    setBrands([]);
     setPriceMin(null);
     setPriceMax(null);
     setFilter(null);
@@ -134,6 +152,8 @@ export default function useCatalogFilters(products = []) {
 
       if (p.price < min || p.price > max) return false;
 
+      if (brands.length && !brands.some((b) => norm(p.brand) === norm(b))) return false;
+
       if (skinTypes.length) {
         const types = p.skinType || [];
         if (!types.includes("all") && !skinTypes.some((t) => types.includes(t))) return false;
@@ -147,22 +167,22 @@ export default function useCatalogFilters(products = []) {
     });
 
     const sorters = {
-      topRated:  (a, b) => b.rating - a.rating,
       discount:  (a, b) => (getDiscount(b) ?? 0) - (getDiscount(a) ?? 0),
       priceAsc:  (a, b) => a.price - b.price,
       priceDesc: (a, b) => b.price - a.price,
-      featured:  (a, b) => b.reviews - a.reviews,
+      featured:  (a, b) => (b.reviews ?? 0) - (a.reviews ?? 0),
     };
     return [...list].sort(sorters[sort] || sorters.featured);
-  }, [products, deferredQuery, category, filter, skinTypes, min, max, sort]);
+  }, [products, deferredQuery, category, filter, skinTypes, brands, min, max, sort]);
 
-  const activeFilterCount = skinTypes.length + (priceActive ? 1 : 0) + (filter ? 1 : 0);
+  const activeFilterCount = skinTypes.length + brands.length + (priceActive ? 1 : 0) + (filter ? 1 : 0);
 
   return {
     query, setQuery: changeQuery,
     category, setCategory: changeCategory,
     filter, setFilter: changeFilter,
     skinTypes, toggleSkinType, skinOptions,
+    brands, toggleBrand, brandOptions,
     bounds, priceMin: min, priceMax: max, changeMin, changeMax, priceActive, resetPrice,
     sort, setSort,
     filtered, activeFilterCount,

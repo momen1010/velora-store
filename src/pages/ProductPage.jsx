@@ -1,7 +1,7 @@
 // src/pages/ProductPage.jsx
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { Heart, ShoppingBag, ChevronLeft, Minus, Plus, Ruler, MessageCircle, Star } from "lucide-react";
+import { Heart, ShoppingBag, ChevronLeft, Minus, Plus, Ruler, MessageCircle } from "lucide-react";
 import { SKIN_LABELS, formatPrice } from "../components/catalog/catalogConfig";
 import SiteHeader from "../components/layout/SiteHeader";
 import ProductCard from "../components/catalog/ProductCard";
@@ -118,11 +118,6 @@ export default function ProductPage() {
             {product.brand && <p className="text-sm font-medium tracking-wide text-[#C2557A]">{product.brand}</p>}
             <h1 className="mt-1 text-2xl font-bold leading-snug text-[#4A2C3A] md:text-3xl">{product.name}</h1>
             {product.nameEn && <p dir="ltr" className="mt-1 text-start text-sm text-gray-400">{product.nameEn}</p>}
-
-            <div className="mt-3 flex items-center gap-2 text-sm text-gray-500">
-              <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-              <span className="font-semibold text-gray-700">{product.rating}</span>
-            </div>
 
             <div className="mt-4 flex flex-wrap items-baseline gap-3">
               <span className="text-3xl font-bold text-[#C2557A]">{formatPrice(product.price)}</span>

@@ -33,7 +33,6 @@ export const SKIN_LABELS = {
 
 export const SORT_OPTIONS = [
   { id: "featured", label: "الأكثر رواجاً" },
-  { id: "topRated", label: "الأعلى تقييماً" },
   { id: "discount", label: "أكبر خصم" },
   { id: "priceAsc", label: "السعر: الأقل أولاً" },
   { id: "priceDesc", label: "السعر: الأعلى أولاً" },
@@ -46,6 +45,9 @@ export const L = {
   clearSearch: "مسح البحث",
   filters: "تصفية",
   skinType: "نوع البشرة",
+  brand: "الماركة",
+  offersOnly: "العروض فقط",
+  noReviews: "لا توجد تقييمات بعد",
   price: "السعر",
   priceFrom: "من",
   priceTo: "إلى",

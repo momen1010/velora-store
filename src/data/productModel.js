@@ -17,8 +17,8 @@ export function docToStorefront(id, d) {
     price,
     oldPrice,
     discount: oldPrice ? Math.round((1 - price / oldPrice) * 100) : null,
-    rating: d.rating ?? 4.5,
-    reviews: d.reviews ?? 0,
+    rating: typeof d.rating === "number" ? d.rating : null,
+    reviews: Number(d.reviews ?? 0),
     badge: d.badge ?? null,
     image: (d.images && d.images[0]) || d.image || "",
     images: d.images ?? [],
@@ -60,8 +60,8 @@ export function staticToDoc(p, index) {
     lowStockThreshold: DEFAULT_LOW_STOCK,
     active: true,
     featured: p.badge === "الأكثر مبيعاً",
-    rating: p.rating ?? 4.5,
-    reviews: p.reviews ?? 0,
+    rating: typeof p.rating === "number" ? p.rating : null,
+    reviews: Number(p.reviews ?? 0),
     sort: index,
   };
 }

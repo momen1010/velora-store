@@ -5,9 +5,10 @@ import { SlidersHorizontal, X } from "lucide-react";
 import SearchBar from "../components/catalog/SearchBar";
 import FilterPanel, { FilterSheet } from "../components/catalog/FilterPanel";
 import ProductGrid from "../components/catalog/ProductGrid";
+import SortMenu from "../components/catalog/SortMenu";
 import useCatalogFilters from "../components/catalog/useCatalogFilters";
 import { useCatalog } from "../context/CatalogContext";
-import { CATEGORIES as STATIC_CATEGORIES, L, SKIN_LABELS, SORT_OPTIONS, formatPrice } from "../components/catalog/catalogConfig";
+import { CATEGORIES as STATIC_CATEGORIES, L, SKIN_LABELS, formatPrice } from "../components/catalog/catalogConfig";
 
 import useDocumentTitle from "../utils/useDocumentTitle";
 
@@ -50,6 +51,11 @@ export default function CatalogPage({
       skinOptions={f.category === "bags" || f.category === "shoes" ? [] : f.skinOptions}
       skinTypes={f.skinTypes}
       onToggleSkinType={f.toggleSkinType}
+      brandOptions={f.brandOptions}
+      brands={f.brands}
+      onToggleBrand={f.toggleBrand}
+      onlyOffers={f.filter === "offers"}
+      onToggleOffers={() => f.setFilter(f.filter === "offers" ? null : "offers")}
       bounds={f.bounds}
       priceMin={f.priceMin}
       priceMax={f.priceMax}
@@ -119,15 +125,7 @@ export default function CatalogPage({
                   </span>
                 )}
               </button>
-              <label className="sr-only" htmlFor="catalog-sort">{L.sort}</label>
-              <select
-                id="catalog-sort"
-                value={f.sort}
-                onChange={(e) => f.setSort(e.target.value)}
-                className="h-10 rounded-full border border-[#F3D5DD] bg-white px-4 text-sm outline-none focus:border-[#C2557A] focus-visible:ring-2 focus-visible:ring-[#C2557A]/30"
-              >
-                {SORT_OPTIONS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-              </select>
+              <SortMenu value={f.sort} onChange={f.setSort} />
             </div>
           </div>
 
@@ -137,6 +135,14 @@ export default function CatalogPage({
                 <span key={t} className={chip}>
                   {SKIN_LABELS[t] ?? t}
                   <button type="button" onClick={() => f.toggleSkinType(t)} aria-label={`إزالة ${SKIN_LABELS[t] ?? t}`} className="flex h-5 w-5 items-center justify-center rounded-full hover:bg-white">
+                    <X className="h-3 w-3" />
+                  </button>
+                </span>
+              ))}
+              {f.brands.map((b) => (
+                <span key={b} className={chip}>
+                  {b}
+                  <button type="button" onClick={() => f.toggleBrand(b)} aria-label={`إزالة ${b}`} className="flex h-5 w-5 items-center justify-center rounded-full hover:bg-white">
                     <X className="h-3 w-3" />
                   </button>
                 </span>

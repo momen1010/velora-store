@@ -86,8 +86,8 @@ export default function ProductGallery({ images, alt, badge, discount }) {
           <div className="hidden w-16 shrink-0 flex-col gap-2 md:flex" role="tablist" aria-label="صور المنتج">
             {list.map((src, i) => (
               <button key={src + i} type="button" role="tab" aria-selected={i === index} aria-label={`صورة ${i + 1}`} onClick={() => setIndex(i)}
-                className={`overflow-hidden rounded-xl border-2 bg-[#FCE7EC] transition ${i === index ? "border-[#4A2C3A]" : "border-transparent opacity-70 hover:opacity-100"}`}>
-                <img src={src} alt="" onError={onErr} className="aspect-square h-full w-full object-cover" />
+                className={`overflow-hidden rounded-xl border-2 bg-white transition ${i === index ? "border-[#4A2C3A]" : "border-transparent opacity-70 hover:opacity-100"}`}>
+                <img src={src} alt="" onError={onErr} width={200} height={200} className="aspect-square h-full w-full object-contain" />
               </button>
             ))}
           </div>
@@ -96,23 +96,23 @@ export default function ProductGallery({ images, alt, badge, discount }) {
         <div className="min-w-0 flex-1">
           {/* ديسكتوب: تكبير بالماوس */}
           <div
-            className="relative hidden aspect-square cursor-zoom-in overflow-hidden rounded-3xl bg-[#FCE7EC] md:block"
+            className="relative hidden aspect-square cursor-zoom-in overflow-hidden rounded-3xl bg-white md:block"
             onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onMouseMove={move}
             onClick={() => setOpen(true)}
           >
             {tags}
-            <img src={list[index]} alt={alt} onError={onErr} draggable={false} style={{ transformOrigin: origin }}
-              className={`h-full w-full object-cover transition-transform duration-200 motion-reduce:transition-none ${hover ? "scale-[1.9]" : "scale-100"}`} />
+            <img src={list[index]} alt={alt} onError={onErr} draggable={false} width={800} height={800} style={{ transformOrigin: origin }}
+              className={`h-full w-full object-contain transition-transform duration-200 motion-reduce:transition-none ${hover ? "scale-[1.9]" : "scale-100"}`} />
             <span className="pointer-events-none absolute bottom-3 end-3 flex items-center gap-1 rounded-full bg-white/85 px-3 py-1 text-xs text-[#4A2C3A] shadow"><ZoomIn className="h-3.5 w-3.5" />تكبير</span>
           </div>
 
           {/* موبايل: سحب بين الصور */}
           <div className="relative md:hidden">
             {tags}
-            <div ref={scroller} onScroll={onScroll} className="flex snap-x snap-mandatory overflow-x-auto rounded-3xl bg-[#FCE7EC] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div ref={scroller} onScroll={onScroll} className="flex snap-x snap-mandatory overflow-x-auto rounded-3xl bg-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {list.map((src, i) => (
                 <button key={src + i} type="button" onClick={() => setOpen(true)} aria-label="تكبير الصورة" className="aspect-square w-full shrink-0 snap-center">
-                  <img src={src} alt={i === 0 ? alt : ""} onError={onErr} draggable={false} className="h-full w-full object-cover" />
+                  <img src={src} alt={i === 0 ? alt : ""} onError={onErr} draggable={false} width={800} height={800} className="h-full w-full object-contain" />
                 </button>
               ))}
             </div>

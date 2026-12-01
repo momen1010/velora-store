@@ -20,12 +20,14 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
     <div className="group relative flex flex-col rounded-2xl bg-white p-3 shadow-sm transition hover:shadow-md border border-gray-100">
       
       {/* الصورة والزراير فوقها */}
-      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#FCE7EC]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-white ring-1 ring-[#F3D5DD]">
         <Link to={`/product/${product.id}`}>
           <img
             src={product.image || "/placeholder.svg"}
             alt={product.name}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            width={800}
+            height={1000}
+            className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
             loading="lazy"
             onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/placeholder.svg"; }}
           />
@@ -34,15 +36,15 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
         {/* زر المفضلة */}
         <button
           onClick={(e) => { e.preventDefault(); onToggleWishlist(product); }}
-          className="absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 backdrop-blur transition hover:bg-white"
+          className="absolute top-2 right-2 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 backdrop-blur transition hover:bg-white md:h-8 md:w-8"
         >
-          <Heart className={`h-4 w-4 ${isWishlisted ? "fill-velora-pink text-velora-pink" : "text-gray-500"}`} />
+          <Heart className={`h-5 w-5 md:h-4 md:w-4 ${isWishlisted ? "fill-velora-pink text-velora-pink" : "text-gray-500"}`} />
         </button>
 
         {/* شارة الخصم */}
         {product.discount && (
           <span className="absolute top-2 left-2 rounded-full bg-velora-pink px-2 py-1 text-xs font-bold text-white">
-            {product.discount}%-
+            خصم {product.discount}%
           </span>
         )}
       </div>
@@ -50,7 +52,7 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
       {/* التفاصيل */}
       <div className="mt-3 flex flex-1 flex-col">
         <p className="text-xs text-gray-500">{product.brand}</p>
-        <Link to={`/product/${product.id}`} className="text-sm font-semibold text-gray-800 hover:text-velora-pink line-clamp-1">
+        <Link to={`/product/${product.id}`} className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-5 text-gray-800 hover:text-velora-pink">
           {product.name}
         </Link>
 
@@ -83,10 +85,10 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
           </div>
           <button
             onClick={handleAddToCart}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4A2C3A] text-white transition hover:bg-velora-pink"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#4A2C3A] text-white transition hover:bg-velora-pink md:h-9 md:w-9"
             aria-label="أضف للسلة"
           >
-            <ShoppingBag className="h-4 w-4" />
+            <ShoppingBag className="h-5 w-5 md:h-4 md:w-4" />
           </button>
         </div>
       </div>
